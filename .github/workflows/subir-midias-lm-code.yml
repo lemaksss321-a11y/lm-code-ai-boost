@@ -16,6 +16,7 @@ jobs:
           python3 - <<'PY'
           import json, pathlib, urllib.request
           base = 'https://lm-code-ai-boost.lovable.app'
+          headers = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept': '*/*', 'Referer': base + '/'}
           files = sorted(pathlib.Path('src/assets/portfolio').glob('*-media.mp4.asset.json'))
           assert len(files) == 15, len(files)
           files.append(pathlib.Path('src/assets/portfolio/trilha-instrumental.mp3.asset.json'))
@@ -26,7 +27,8 @@ jobs:
               assert not url.endswith('.webm'), url
               dest = pathlib.Path('public' + url)
               dest.parent.mkdir(parents=True, exist_ok=True)
-              data = urllib.request.urlopen(base + url).read()
+              req = urllib.request.Request(base + url, headers=headers)
+              data = urllib.request.urlopen(req).read()
               assert len(data) == d['size'], (url, len(data), d['size'])
               dest.write_bytes(data)
               print(url, len(data))
