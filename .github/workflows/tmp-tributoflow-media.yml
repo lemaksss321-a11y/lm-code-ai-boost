@@ -1,0 +1,36 @@
+name: tmp-tributoflow-media
+
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-tributoflow-media.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-tributoflow-media:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and unzip TributoFlow media
+        run: |
+          curl -L -o /tmp/tributoflow-new.zip "https://muse.ai/files/1527906943729726/2317680495754223/j6owgxse5mdda8t7i298e2uc/tributoflow-new.zip"
+          mkdir -p public/portfolio
+          unzip -o /tmp/tributoflow-new.zip -d public/portfolio
+          ls -la public/portfolio
+
+      - name: Commit and push media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/portfolio
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Add TributoFlow portfolio video"
+            git push
+          fi
