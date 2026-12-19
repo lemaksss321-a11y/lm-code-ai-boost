@@ -5,7 +5,7 @@ const testimonials = [
   {
     name: "Carlos Eduardo Silva",
     role: "CEO, TechNova Solutions",
-    text: "A LmAxion transformou completamente nossa operação. O chatbot que implementaram reduziu nosso tempo de atendimento em 70% e aumentou a satisfação dos clientes.",
+    text: "A LM CODE transformou completamente nossa operação. O chatbot que implementaram reduziu nosso tempo de atendimento em 70% e aumentou a satisfação dos clientes.",
     rating: 5,
   },
   {
@@ -40,7 +40,7 @@ const TestimonialsSection = () => {
             O que nossos <span className="text-gradient">clientes</span> dizem
           </h2>
           <p className="font-body text-muted-foreground max-w-xl mx-auto">
-            Resultados reais de empresas que confiaram na LmAxion para sua transformação digital.
+            Resultados reais de empresas que confiaram na LM CODE para sua transformação digital.
           </p>
         </motion.div>
 
